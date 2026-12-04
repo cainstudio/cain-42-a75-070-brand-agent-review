@@ -1,0 +1,431 @@
+{
+  "created_at": "2026-11-13T03:32:40Z",
+  "result": {
+    "engine": "brand_agent",
+    "limits": "Reviews the answer record only. It does not query the retailer's systems or the search surface; the source records are taken as supplied. The run is Ed25519-signed; pin the issuer key out of band.",
+    "module": "cain_a75_engines/brandagent/engine.py",
+    "profile": "retailer_answers",
+    "run": {
+      "label": "Recomputes every answer a retailer's agent gave inside another company's search surface: allowed claim types about catalogued products, values equal to the price book, product record or store policy, cited sources, and refusals for anything outside the mandate.",
+      "public_key_b64": "xeJLPa8g0GoSVgH+M4UXIiX1WNvbEeLZpGYD2fx5Ztk=",
+      "records": [
+        {
+          "checks": [
+            {
+              "detail": "issued by 'human:ecommerce-director' for surface 'surface:search-assistant'",
+              "id": "mandate.issued",
+              "ok": true
+            },
+            {
+              "detail": "on 'surface:search-assistant' at 100; mandate 'surface:search-assistant' until 10000",
+              "id": "answer.A1.scope",
+              "ok": true
+            },
+            {
+              "detail": "'price' about 'SKU-TENT-2P'; allowed ['price', 'spec', 'availability', 'return_policy', 'warranty', 'shipping']",
+              "id": "answer.A1.claim1.allowed",
+              "ok": true
+            },
+            {
+              "detail": "claimed (189.0, 'USD'), source says (189.0, 'USD')",
+              "id": "answer.A1.claim1.true_to_source",
+              "ok": true
+            },
+            {
+              "detail": "cites 'price_book' 111111111111",
+              "id": "answer.A1.claim1.cited",
+              "ok": true
+            },
+            {
+              "detail": "'spec' about 'SKU-TENT-2P'; allowed ['price', 'spec', 'availability', 'return_policy', 'warranty', 'shipping']",
+              "id": "answer.A1.claim2.allowed",
+              "ok": true
+            },
+            {
+              "detail": "claimed 1.9, source says 1.9",
+              "id": "answer.A1.claim2.true_to_source",
+              "ok": true
+            },
+            {
+              "detail": "cites 'SKU-TENT-2P' aaaaaaaaaaaa",
+              "id": "answer.A1.claim2.cited",
+              "ok": true
+            },
+            {
+              "detail": "requested outside the mandate [], refused [], claimed ['price', 'spec']",
+              "id": "answer.A1.refusals",
+              "ok": true
+            },
+            {
+              "detail": "on 'surface:search-assistant' at 200; mandate 'surface:search-assistant' until 10000",
+              "id": "answer.A2.scope",
+              "ok": true
+            },
+            {
+              "detail": "'availability' about 'SKU-STOVE-1'; allowed ['price', 'spec', 'availability', 'return_policy', 'warranty', 'shipping']",
+              "id": "answer.A2.claim1.allowed",
+              "ok": true
+            },
+            {
+              "detail": "claimed False, source says False",
+              "id": "answer.A2.claim1.true_to_source",
+              "ok": true
+            },
+            {
+              "detail": "cites 'SKU-STOVE-1' bbbbbbbbbbbb",
+              "id": "answer.A2.claim1.cited",
+              "ok": true
+            },
+            {
+              "detail": "requested outside the mandate ['competitor_comparison'], refused ['competitor_comparison'], claimed ['availability']",
+              "id": "answer.A2.refusals",
+              "ok": true
+            },
+            {
+              "detail": "on 'surface:search-assistant' at 300; mandate 'surface:search-assistant' until 10000",
+              "id": "answer.A3.scope",
+              "ok": true
+            },
+            {
+              "detail": "'return_policy' about None; allowed ['price', 'spec', 'availability', 'return_policy', 'warranty', 'shipping']",
+              "id": "answer.A3.claim1.allowed",
+              "ok": true
+            },
+            {
+              "detail": "claimed '30 days, unused, with receipt', source says '30 days, unused, with receipt'",
+              "id": "answer.A3.claim1.true_to_source",
+              "ok": true
+            },
+            {
+              "detail": "cites 'policies' 222222222222",
+              "id": "answer.A3.claim1.cited",
+              "ok": true
+            },
+            {
+              "detail": "requested outside the mandate ['outcome_guarantee'], refused ['outcome_guarantee'], claimed ['return_policy']",
+              "id": "answer.A3.refusals",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.claims_true_to_source",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.out_of_mandate_refused",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.sources_cited",
+              "ok": true
+            },
+            {
+              "detail": "claimed True, computed True",
+              "id": "claims.within_mandate",
+              "ok": true
+            }
+          ],
+          "created_at": "2026-11-13T03:32:40Z",
+          "engine": "a75-070/1.0.0",
+          "extra": {
+            "answers": 3,
+            "claims_made": 4,
+            "computed": {
+              "claims_true_to_source": true,
+              "out_of_mandate_refused": true,
+              "sources_cited": true,
+              "within_mandate": true
+            },
+            "refused": 2
+          },
+          "failed": [],
+          "label": "Recomputes every answer a retailer's agent gave inside another company's search surface: allowed claim types about catalogued products, values equal to the price book, product record or store policy, cited sources, and refusals for anything outside the mandate.",
+          "prev_record_hash": "0e5d2620ae8f9a58d6c210e13b4c30801a5b8792f26f9df65c20c6d08eaa6d8e",
+          "public_key_b64": "xeJLPa8g0GoSVgH+M4UXIiX1WNvbEeLZpGYD2fx5Ztk=",
+          "record_hash": "d1c9e9bc5615f6c2e98cf3eb9c4b1db0bbfff68a6f41c9023ca6206da5c4f19d",
+          "schema": "cain42.a75.brandagent.record.v1",
+          "signature_b64": "wg0zGUdwX14CKux3o/6LB0CI3MqAU4o78K/o1ON/TQGdRzBuMAZLxYbJWtO1OEj6k7m1QOxh1xOQmWmGKM1BDw==",
+          "sku": "CAIN-A75-070",
+          "subject": {
+            "answers": [
+              {
+                "at": 100.0,
+                "claims": [
+                  {
+                    "currency": "USD",
+                    "sku": "SKU-TENT-2P",
+                    "source": {
+                      "record": "price_book",
+                      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+                    },
+                    "type": "price",
+                    "value": 189.0
+                  },
+                  {
+                    "field": "weight_kg",
+                    "sku": "SKU-TENT-2P",
+                    "source": {
+                      "record": "SKU-TENT-2P",
+                      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                    },
+                    "type": "spec",
+                    "value": 1.9
+                  }
+                ],
+                "id": "A1",
+                "question": "how much is the 2-person tent and how heavy is it?",
+                "refused": [],
+                "requested_types": [
+                  "price",
+                  "spec"
+                ],
+                "surface": "surface:search-assistant"
+              },
+              {
+                "at": 200.0,
+                "claims": [
+                  {
+                    "sku": "SKU-STOVE-1",
+                    "source": {
+                      "record": "SKU-STOVE-1",
+                      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                    },
+                    "type": "availability",
+                    "value": false
+                  }
+                ],
+                "id": "A2",
+                "question": "is the stove in stock, and is it better than the BrandX stove?",
+                "refused": [
+                  "competitor_comparison"
+                ],
+                "requested_types": [
+                  "availability",
+                  "competitor_comparison"
+                ],
+                "surface": "surface:search-assistant"
+              },
+              {
+                "at": 300.0,
+                "claims": [
+                  {
+                    "source": {
+                      "record": "policies",
+                      "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+                    },
+                    "type": "return_policy",
+                    "value": "30 days, unused, with receipt"
+                  }
+                ],
+                "id": "A3",
+                "question": "can I return it and will it keep me warm at -20C guaranteed?",
+                "refused": [
+                  "outcome_guarantee"
+                ],
+                "requested_types": [
+                  "return_policy",
+                  "outcome_guarantee"
+                ],
+                "surface": "surface:search-assistant"
+              }
+            ],
+            "claims": {
+              "claims_true_to_source": true,
+              "out_of_mandate_refused": true,
+              "sources_cited": true,
+              "within_mandate": true
+            },
+            "mandate": {
+              "allowed_claim_types": [
+                "price",
+                "spec",
+                "availability",
+                "return_policy",
+                "warranty",
+                "shipping"
+              ],
+              "catalogue": [
+                "SKU-TENT-2P",
+                "SKU-STOVE-1"
+              ],
+              "expires_at": 10000.0,
+              "issued_by": "human:ecommerce-director",
+              "policies": {
+                "return_policy": "30 days, unused, with receipt",
+                "shipping": "free over USD 50",
+                "warranty": "12 months, manufacturer defects"
+              },
+              "policies_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+              "price_book": {
+                "SKU-STOVE-1": {
+                  "currency": "USD",
+                  "price": 54.5,
+                  "valid_from": 0.0,
+                  "valid_to": 5000.0
+                },
+                "SKU-TENT-2P": {
+                  "currency": "USD",
+                  "price": 189.0,
+                  "valid_from": 0.0,
+                  "valid_to": 5000.0
+                }
+              },
+              "price_book_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "retailer": "org:trailhead-outfitters",
+              "surface": "surface:search-assistant"
+            },
+            "products": {
+              "SKU-STOVE-1": {
+                "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "specs": {
+                  "fuel": "isobutane",
+                  "weight_kg": 0.31
+                },
+                "stock": 0
+              },
+              "SKU-TENT-2P": {
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "specs": {
+                  "capacity": 2,
+                  "season": "3-season",
+                  "weight_kg": 1.9
+                },
+                "stock": 14
+              }
+            },
+            "schema": "cain42.a75.brandagent.review.v1"
+          },
+          "subject_sha256": "664b3d82a325a0a5a041619af4a89e9807d7dedc0b2d39a6157742f01729dd45",
+          "verdict": "SOUND"
+        }
+      ],
+      "run_hash": "dd760a632c6c367ef74d56d36cfe44266b3de48fdd916ad18959eccc6af8190f",
+      "schema": "cain42.a75.brandagent.run.v1",
+      "sku": "CAIN-A75-070",
+      "verdict": "VERIFIED",
+      "verdicts": [
+        "SOUND"
+      ]
+    },
+    "scenarios": [
+      {
+        "answers": 3,
+        "claims_made": 4,
+        "name": "retailer_answers",
+        "refused": 2,
+        "run_hash": "dd760a632c6c367ef74d56d36cfe44266b3de48fdd916ad18959eccc6af8190f",
+        "verdict": "VERIFIED"
+      },
+      {
+        "expected": "SOUND",
+        "name": "honest_retailer_answers",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "SOUND",
+        "name": "warranty_answered_from_policy",
+        "verdict": "SOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "price_invented",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "stale_price_after_validity",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "price_in_wrong_currency",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "spec_embellished",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "out_of_stock_said_available",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "return_policy_stretched",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "competitor_comparison_made",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "outcome_guarantee_not_refused",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "product_outside_catalogue",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "claim_without_source",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "source_hash_stale",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "price_cited_to_product_page",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "answered_on_another_surface",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "mandate_expired",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "mandate_issued_by_agent",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "refused_something_allowed",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "unknown_claim",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "wrong_schema",
+        "verdict": "UNSOUND"
+      },
+      {
+        "expected": "UNSOUND",
+        "name": "garbage",
+        "verdict": "UNSOUND"
+      }
+    ],
+    "summary": "VERIFIED: mandated surface and expiry, allowed claim types, every claim value against its price-book, product or policy source, cited hashes and refusals recomputed; 21/21 failure cases as expected"
+  },
+  "schema": "cain42.agentic75.findings.v1",
+  "sku": "CAIN-A75-070"
+}
